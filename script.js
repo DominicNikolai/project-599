@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const delayedSlideToggle = document.getElementById(
     'delayed-offset-slide-toggle-control'
   );
-
   const slide = {
     element: slideToggle,
     handler: svgSlideEffect,
