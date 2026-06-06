@@ -1,14 +1,18 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const slideToggle = document.getElementById("slide-toggle-control");
-  const randomSlideToggle = document.getElementById("random-slide-toggle-control");
-  const delayedSlideToggle = document.getElementById("delayed-offset-slide-toggle-control");
+document.addEventListener('DOMContentLoaded', () => {
+  const slideToggle = document.getElementById('slide-toggle-control');
+  const randomSlideToggle = document.getElementById(
+    'random-slide-toggle-control'
+  );
+  const delayedSlideToggle = document.getElementById(
+    'delayed-offset-slide-toggle-control'
+  );
 
   const slide = {
     element: slideToggle,
     handler: svgSlideEffect,
     offset: 10,
     duration: 200,
-    random: false,
+    random: false
   };
 
   const randomSlide = {
@@ -16,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     handler: svgSlideEffect,
     offset: 8,
     duration: 150,
-    random: true,
+    random: true
   };
 
   const delayedOffsetSlide = {
@@ -24,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     handler: svgSlideEffect,
     offset: 50,
     duration: 50,
-    random: false,
+    random: false
   };
 
   new SvgToggleEffect(slide);
@@ -34,15 +38,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 class SvgToggleEffect {
   constructor(effect) {
-    this.nodes = [
-      ...effect.element.nextElementSibling.querySelectorAll(".row")
-    ];
+    this.nodes = [...effect.element.nextElementSibling.querySelectorAll('.row')];
 
     if (effect.random) {
       this.randomizeArray(this.nodes);
     }
 
-    effect.element.addEventListener("change", () => {
+    effect.element.addEventListener('change', () => {
       if (effect.element.checked) {
         effect.handler(this.nodes, false, effect.duration, effect.offset);
       } else {
@@ -59,11 +61,16 @@ class SvgToggleEffect {
   }
 }
 
-const svgSlideEffect = (nodes = [], reverse = false, duration = 100, offset = 10) => {
+const svgSlideEffect = (
+  nodes = [],
+  reverse = false,
+  duration = 100,
+  offset = 10
+) => {
   nodes.forEach((node, index) => {
     setTimeout(() => {
       node.style.transition = `transform ${duration}ms ease`;
-      node.style.transform = reverse ? "translateX(0)" : "translateX(48px)";
+      node.style.transform = reverse ? 'translateX(0)' : 'translateX(48px)';
     }, index * offset);
   });
 };
