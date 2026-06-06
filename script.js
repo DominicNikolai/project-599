@@ -42,7 +42,6 @@ class SvgToggleEffect {
     if (effect.random) {
       this.randomizeArray(this.nodes);
     }
-
     effect.element.addEventListener('change', () => {
       if (effect.element.checked) {
         effect.handler(this.nodes, false, effect.duration, effect.offset);
